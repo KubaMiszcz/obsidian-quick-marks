@@ -42,7 +42,7 @@ Download `main.js` and `manifest.json` from the latest GitHub release, place the
 
 ## Privacy
 
-The plugin runs locally, makes no network requests, and stores its settings in Obsidian's plugin data. It reads Markdown files only when running a bulk-clear command.
+The plugin runs locally, makes no network requests, and stores its settings in Obsidian's plugin data. It enumerates and reads Markdown files only when the user explicitly runs a vault-wide bulk-clear command. No files are modified until the user confirms the preview; other files are not changed.
 
 ## Development
 
@@ -50,6 +50,15 @@ No build step or external runtime dependency is required. The readable source is
 
 ```sh
 node --test tests/quick-marks.test.js
+```
+
+CI checks JavaScript syntax and runs the regression suite on pushes and pull requests. Releases are published by GitHub Actions from the reviewed source, with GitHub build provenance attestations for the exact release assets. To publish a subsequent version, update manifest.json and versions.json, merge the changes and push the matching numeric version tag.
+
+Verify release provenance with GitHub CLI:
+
+```sh
+gh attestation verify main.js --repo KubaMiszcz/obsidian-quick-marks
+gh attestation verify manifest.json --repo KubaMiszcz/obsidian-quick-marks
 ```
 
 ## License
